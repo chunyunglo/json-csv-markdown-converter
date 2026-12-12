@@ -1,0 +1,50 @@
+name: json-csv-markdown-converter
+title: "JSON to CSV Converter & Markdown Table Generator"
+description: Convert JSON to CSV, CSV to JSON, and either one to a GitHub-style Markdown table. Flattens nested JSON into dot-notation columns and validates JSON or CSV with line-level error messages.
+version: "0.1"
+upstream:
+  repo: astanin/python-tabulate
+requirements:
+  - tabulate==0.9.0
+input:
+  properties:
+    data:
+      title: Data (JSON or CSV)
+      type: string
+      editor: textarea
+      description: The JSON (an array of objects, a single object, or an array of values) or CSV text to convert or validate. The first CSV line is the header.
+      prefill: "[{\"name\": \"Alice\", \"age\": 30, \"address\": {\"city\": \"Paris\"}}, {\"name\": \"Bob\", \"age\": 25}]"
+    inputFormat:
+      title: Input format
+      type: string
+      editor: select
+      enum: [auto, json, csv]
+      default: auto
+      description: "auto treats text starting with [ or { as JSON and anything else as CSV."
+    outputFormat:
+      title: Output format
+      type: string
+      editor: select
+      enum: [csv, json, markdown, validate]
+      default: csv
+      description: csv, json or markdown converts the data. validate only checks it and reports errors without failing the run.
+    delimiter:
+      title: CSV delimiter
+      type: string
+      editor: select
+      enum: [",", ";", tab, "|"]
+      default: ","
+      description: Delimiter used to read CSV input and to write CSV output.
+    flattenNested:
+      title: Flatten nested JSON
+      type: boolean
+      editor: checkbox
+      default: true
+      description: Turn nested objects and arrays into dot-notation columns such as user.name or tags.0. When off, nested values are kept as JSON text in CSV and Markdown.
+  required: [data]
+pricing:
+  event: conversion
+  title: Conversion or validation
+  usd: 0.0015
+limits:
+  memoryMbytes: 256
