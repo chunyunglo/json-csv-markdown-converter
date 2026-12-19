@@ -1,0 +1,112 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "inputFormat": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "inputFormat",
+        "example": "json"
+      },
+      "outputFormat": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "outputFormat",
+        "example": "csv"
+      },
+      "valid": {
+        "type": [
+          "boolean",
+          "null"
+        ],
+        "description": "valid",
+        "example": true
+      },
+      "rowCount": {
+        "type": [
+          "integer",
+          "null"
+        ],
+        "description": "rowCount",
+        "example": 2
+      },
+      "columns": {
+        "type": [
+          "array",
+          "null"
+        ],
+        "description": "columns",
+        "example": [
+          "name",
+          "age"
+        ]
+      },
+      "error": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "error",
+        "example": ""
+      },
+      "output": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "output",
+        "example": "name,age\nAlice,30\nBob,25"
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "overview": {
+      "title": "Results",
+      "transformation": {
+        "fields": [
+          "inputFormat",
+          "outputFormat",
+          "valid",
+          "rowCount",
+          "columns",
+          "error",
+          "output"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "inputFormat": {
+            "label": "inputFormat"
+          },
+          "outputFormat": {
+            "label": "outputFormat"
+          },
+          "valid": {
+            "label": "valid"
+          },
+          "rowCount": {
+            "label": "rowCount"
+          },
+          "columns": {
+            "label": "columns"
+          },
+          "error": {
+            "label": "error"
+          },
+          "output": {
+            "label": "output"
+          }
+        }
+      }
+    }
+  }
+}
