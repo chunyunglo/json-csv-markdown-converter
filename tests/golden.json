@@ -1,0 +1,16 @@
+[
+ {"input": {"data": "[{\"name\":\"Alice\",\"age\":30},{\"name\":\"Bob\",\"age\":25}]", "outputFormat": "csv"},
+  "expected": {"rows": 1, "equals": [{"output": "name,age\nAlice,30\nBob,25", "rowCount": 2, "inputFormat": "json"}]}},
+ {"input": {"data": "[{\"id\":1,\"user\":{\"name\":\"A\",\"tags\":[\"x\",\"y\"]}}]", "outputFormat": "csv"},
+  "expected": {"rows": 1, "equals": [{"output": "id,user.name,user.tags.0,user.tags.1\n1,A,x,y"}]}},
+ {"input": {"data": "name,age\nAlice,30", "outputFormat": "json"},
+  "expected": {"rows": 1, "equals": [{"output": "[{\"name\": \"Alice\", \"age\": \"30\"}]", "inputFormat": "csv"}]}},
+ {"input": {"data": "[{\"name\":\"Alice\",\"age\":30}]", "outputFormat": "markdown"},
+  "expected": {"rows": 1, "contains": [{"output": "Alice"}]}},
+ {"input": {"data": "[{\"q\":\"a,b\"}]", "outputFormat": "csv"},
+  "expected": {"rows": 1, "equals": [{"output": "q\n\"a,b\""}]}},
+ {"input": {"data": "{\"a\": 1,}", "outputFormat": "validate"},
+  "expected": {"rows": 1, "equals": [{"valid": false, "rowCount": 0}], "contains": [{"error": "Invalid JSON: "}]}},
+ {"input": {"data": "a,b\n1,2\n3", "inputFormat": "csv", "outputFormat": "validate"},
+  "expected": {"rows": 1, "equals": [{"valid": false, "rowCount": 2}], "contains": [{"error": "line 3 has 1 fields, expected 2"}]}}
+]
